@@ -1,0 +1,19 @@
+# Dependências
+/node_modules
+
+# Build
+/www
+/dist
+/out-tsc
+
+# Capacitor
+/android
+/ios
+/.capacitor
+
+# Ambiente / IDE
+.DS_Store
+*.log
+.idea
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="person-circle-outline"></ion-icon>
+      {{ userName ? ('Olá, ' + userName) : 'Meus Saves' }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-progress-bar type="indeterminate" *ngIf="loading"></ion-progress-bar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="fetchSaves($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding" *ngIf="errorMessage">
+    <ion-badge color="danger">{{ errorMessage }}</ion-badge>
+  </div>
+
+  <!-- Skeleton enquanto carrega pela primeira vez -->
+  <ion-list *ngIf="loading && saves.length === 0">
+    <ion-item *ngFor="let i of [1,2,3]">
+      <ion-label>
+        <h2><ion-skeleton-text animated style="width: 50%"></ion-skeleton-text></h2>
+        <p><ion-skeleton-text animated style="width: 80%"></ion-skeleton-text></p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Estado vazio -->
+  <div class="ion-text-center ion-padding" *ngIf="!loading && saves.length === 0 && !errorMessage">
+    <ion-icon name="save-outline" style="font-size: 48px;" color="medium"></ion-icon>
+    <p>Nenhum save encontrado ainda.<br />Jogue uma partida no Comunidade TTF para criar seu primeiro save!</p>
+  </div>
+
+  <!-- Lista de saves -->
+  <ion-list *ngIf="saves.length > 0">
+    <ion-item-sliding *ngFor="let save of saves" #slidingItem>
+      <ion-item button (click)="openSave(save)">
+        <ion-label>
+          <div class="save-card__header">
+            <h2>{{ save.slotName }}</h2>
+            <ion-badge color="secondary">Slot {{ save.slotIndex }}</ion-badge>
+          </div>
+          <p>Personagem: {{ save.selectedCharacter }} · Dificuldade: {{ save.difficulty }}</p>
+          <p>Cena: {{ save.sceneName }} · Progresso: {{ (save.completionPercent * 100) | number:'1.0-1' }}%</p>
+          <p>Pontuação: {{ save.score }} · Mortes: {{ save.deathCount }}</p>
+          <p *ngIf="save.lastSavedAtUtc">
+            <ion-icon name="save-outline"></ion-icon>
+            Último save: {{ save.lastSavedAtUtc | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmDelete(save, slidingItem)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" fill="clear" color="danger" (click)="logout()">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Sair
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,33 @@
+/* Estilos globais do app */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+.ion-page {
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.form-wrapper {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.save-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

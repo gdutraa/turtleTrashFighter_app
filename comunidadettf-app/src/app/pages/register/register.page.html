@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Criar conta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="form-wrapper ion-padding-top">
+    <h2>Cadastro</h2>
+    <p>Crie sua conta para salvar seu progresso.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <ion-item>
+        <ion-label position="floating">Nome</ion-label>
+        <ion-input formControlName="nome" type="text" autocomplete="name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Login</ion-label>
+        <ion-input formControlName="login" type="text" autocomplete="username"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Senha</ion-label>
+        <ion-input formControlName="password" type="password" autocomplete="new-password"></ion-input>
+      </ion-item>
+      <ion-text color="medium">
+        <p>Mínimo de 6 caracteres.</p>
+      </ion-text>
+
+      <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="dots"></ion-spinner>
+        <span *ngIf="!loading">Criar conta</span>
+      </ion-button>
+
+      <ion-text color="danger" *ngIf="errorMessage">
+        <p class="ion-text-center">{{ errorMessage }}</p>
+      </ion-text>
+    </form>
+
+    <p class="ion-text-center ion-margin-top">
+      Já tem conta?
+      <a routerLink="/login">Entrar</a>
+    </p>
+  </div>
+</ion-content>

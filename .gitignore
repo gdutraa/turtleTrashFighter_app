@@ -1,33 +1,96 @@
-# Gradle files
-.gradle/
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Ionic
+.ionic/
+
+# Capacitor
+android/.gradle/
+android/local.properties
+android/captures/
+android/app/build/
+android/build/
+
+ios/App/App/public/
+ios/App/build/
+ios/App/Pods/
+ios/DerivedData/
+
+# Build
+www/
+dist/
 build/
+.tmp/
+out-tsc/
 
-# Local configuration file (sdk path, etc)
-local.properties
+# Angular
+.angular/
+coverage/
+.nx/
 
-# Log/OS Files
+# TypeScript
+*.tsbuildinfo
+
+# Environment
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
 *.log
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.apk
-output.json
+# Cache
+.cache/
+.eslintcache
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+# Firebase
+.firebase/
 
-# Keystore files
-*.jks
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Chaves e certificados
 *.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.mobileprovision
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+# Capacitor
+capacitor.config.ts.bak
+capacitor.config.json.bak
 
-# Android Profiling
-*.hprof
+# Cordova
+platforms/
+plugins/
+
+# Arquivos de banco locais
+*.sqlite
+*.db
+
+# Arquivos de configuração locais
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

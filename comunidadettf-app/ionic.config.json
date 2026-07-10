@@ -1,0 +1,7 @@
+{
+  "name": "comunidadettf-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
