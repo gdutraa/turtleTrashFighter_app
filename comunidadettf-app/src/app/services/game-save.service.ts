@@ -7,7 +7,7 @@ import { GameSaveResponse } from '../models/game-save.model';
 
 @Injectable({ providedIn: 'root' })
 export class GameSaveService {
-  private readonly baseUrl = `${environment.apiUrl}/saves`;
+  private readonly baseUrl = `https://ttf-api.onrender.com/saves`;
 
   constructor(private http: HttpClient) {}
 

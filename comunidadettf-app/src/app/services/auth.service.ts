@@ -10,7 +10,7 @@ import { TokenStorageService } from './token-storage.service';
 export class AuthService {
   // Signal simples para a UI reagir a login/logout sem precisar de NgRx/Store.
   readonly currentUser = signal<{ login: string; nome: string } | null>(null);
-
+private readonly baseUrl = `https://ttf-api.onrender.com/auth`;
   constructor(
     private http: HttpClient,
     private tokenStorage: TokenStorageService,
@@ -18,13 +18,13 @@ export class AuthService {
 
   register(request: RegisterRequest): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>(`${environment.apiUrl}/auth/register`, request)
+      .post<AuthResponse>(`${this.baseUrl}/register`, request)
       .pipe(tap((res) => this.persistSession(res)));
   }
 
   login(request: LoginRequest): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>(`${environment.apiUrl}/auth/login`, request)
+      .post<AuthResponse>(`${this.baseUrl}/login`, request)
       .pipe(tap((res) => this.persistSession(res)));
   }
 
